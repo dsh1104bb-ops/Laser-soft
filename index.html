@@ -1,0 +1,3774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>(주)레이저 소프트 | 레이저 가공·절곡·판금·용접 자동견적 프로그램</title>
+  <meta name="description" content="경기도 시흥시 소재 (주)레이저 소프트. 임가공(레이저 가공·절곡·판금·제관·용접) 제조업체를 위한 CAD 연동 자동견적 프로그램. 수주·생산·출하·회계 마감까지 하나로 연결합니다.">
+  <meta name="keywords" content="레이저소프트, (주)레이저 소프트, 자동견적 프로그램, 레이저 가공 견적, 절곡 판금 견적, 제관 용접 견적, 시흥시 제조 소프트웨어, CAD 연동 견적, 수주 생산관리, 회계관리">
+  <meta name="author" content="(주)레이저 소프트">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://내사이트.vercel.app/">
+
+  <!-- Favicon -->
+  <link rel="icon" href="logo/로고_파비콘.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="logo/로고_파비콘.ico" type="image/x-icon">
+
+  <!-- Open Graph / KakaoTalk Share -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="(주)레이저 소프트">
+  <meta property="og:title" content="(주)레이저 소프트 | CAD 도면을 감싸면, 단가가 바로 나옵니다">
+  <meta property="og:description" content="임가공(레이저 가공·절곡·판금·제관·용접) 제조업체를 위한 자동견적 프로그램. 수주부터 생산, 출하, 회계 마감까지 하나의 프로그램으로 연결해 관리합니다.">
+  <meta property="og:url" content="https://내사이트.vercel.app/">
+  <meta property="og:image" content="https://내사이트.vercel.app/img/%EA%B3%B5%EC%9C%A0%EC%9A%A9_%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.jpg">
+  <meta property="og:image:width" content="918">
+  <meta property="og:image:height" content="451">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="(주)레이저 소프트 | 레이저 가공 자동견적 프로그램">
+  <meta name="twitter:description" content="CAD 도면을 감싸면, 단가가 바로 나옵니다. 수주부터 생산, 출하, 회계 마감까지 하나로 연결합니다.">
+  <meta name="twitter:image" content="https://내사이트.vercel.app/img/%EA%B3%B5%EC%9C%A0%EC%9A%A9_%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.jpg">
+
+  <!-- Pretendard Font -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+  <style>
+    :root {
+      --navy: #0e2240;
+      --navy-deep: #09172d;
+      --navy-band: #12315f;
+      --charcoal: #0b1526;
+      --accent: #e85d2a;
+      --accent-dark: #c9481a;
+      --accent-soft: rgba(232, 93, 42, 0.14);
+      --bg-white: #ffffff;
+      --bg-light: #f3f5f8;
+      --ink: #141c2b;
+      --ink-muted: #526074;
+      --line: #dde3ec;
+      --header-h: 76px;
+      --container: 1240px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--bg-white);
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Section Header Eyebrow (Reference geometric dot mark) */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dots {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 4px);
+      gap: 3px;
+    }
+
+    .eyebrow-dots i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: block;
+    }
+
+    .eyebrow-dots i:nth-child(2),
+    .eyebrow-dots i:nth-child(4) {
+      background: var(--navy);
+      opacity: 0.35;
+    }
+
+    .eyebrow--light {
+      color: #ff9c73;
+    }
+
+    .eyebrow--light .eyebrow-dots i {
+      background: #ff9c73;
+    }
+
+    .eyebrow--light .eyebrow-dots i:nth-child(2),
+    .eyebrow--light .eyebrow-dots i:nth-child(4) {
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: var(--navy-deep);
+    }
+
+    .section-title--light {
+      color: #ffffff;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: clamp(15px, 1.2vw, 17px);
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+
+    .section-desc--light {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    /* =========================================
+       1. Fixed Header
+       ========================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-h);
+      z-index: 1000;
+      background: rgba(9, 23, 45, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom-color: var(--line);
+      box-shadow: 0 6px 24px rgba(9, 23, 45, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.3s var(--ease);
+    }
+
+    .site-header.is-scrolled .brand {
+      color: var(--navy-deep);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.72);
+      display: block;
+      line-height: 1;
+      margin-top: 2px;
+      transition: color 0.3s var(--ease);
+    }
+
+    .site-header.is-scrolled .brand-sub {
+      color: var(--ink-muted);
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-desktop a {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      padding: 6px 0;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.28s var(--ease);
+    }
+
+    .nav-desktop a:hover,
+    .nav-desktop a.is-active {
+      color: #ffffff;
+    }
+
+    .nav-desktop a:hover::after,
+    .nav-desktop a.is-active::after {
+      width: 100%;
+    }
+
+    .site-header.is-scrolled .nav-desktop a {
+      color: var(--ink);
+    }
+
+    .site-header.is-scrolled .nav-desktop a:hover,
+    .site-header.is-scrolled .nav-desktop a.is-active {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 0;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0;
+      transition: border-color 0.3s ease;
+    }
+
+    .site-header.is-scrolled .hamburger {
+      border-color: var(--line);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.28s var(--ease), opacity 0.2s ease, background 0.3s ease;
+    }
+
+    .site-header.is-scrolled .hamburger span {
+      background: var(--navy-deep);
+    }
+
+    .hamburger.is-open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.is-open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Open Mobile Drawer Header Override (must follow .is-scrolled rules) */
+    .site-header.menu-open,
+    .site-header.menu-open.is-scrolled {
+      background: var(--navy-deep);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+    }
+
+    .site-header.menu-open .brand,
+    .site-header.menu-open.is-scrolled .brand {
+      color: #ffffff;
+    }
+
+    .site-header.menu-open .brand-sub,
+    .site-header.menu-open.is-scrolled .brand-sub {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .site-header.menu-open .hamburger,
+    .site-header.menu-open.is-scrolled .hamburger {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .site-header.menu-open .hamburger span,
+    .site-header.menu-open.is-scrolled .hamburger span {
+      background: #ffffff;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: var(--navy-deep);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 28px 40px;
+      transform: translateX(100%);
+      transition: transform 0.36s var(--ease);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav a {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-nav a span {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .mobile-drawer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .mobile-drawer-contact a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .mobile-drawer-contact a.primary {
+      background: var(--accent);
+    }
+
+    /* =========================================
+       2. Hero Section (Bright Open-Stage + Bottom Compact Dock)
+       ========================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: calc(var(--header-h) + 40px) 0 0;
+      background: var(--navy);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s var(--ease);
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      filter: brightness(1.16) contrast(1.06) saturate(1.12);
+      transform: scale(1.04);
+      transition: transform 5.5s ease-out;
+    }
+
+    .hero-slide.is-active img {
+      transform: scale(1);
+    }
+
+    .hero-slide--aux img {
+      object-position: center center;
+      filter: brightness(1.18) contrast(1.06) saturate(1.14);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(9, 23, 45, 0.62) 0%, rgba(9, 23, 45, 0.28) 48%, rgba(9, 23, 45, 0.08) 100%),
+        linear-gradient(180deg, rgba(9, 23, 45, 0.26) 0%, rgba(9, 23, 45, 0.06) 45%, rgba(9, 23, 45, 0.48) 100%);
+    }
+
+    /* Reference-inspired Vertical Scroll Bar */
+    .scroll-indicator {
+      position: absolute;
+      left: 0;
+      bottom: 112px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 9px 18px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      writing-mode: vertical-rl;
+      transition: background 0.25s ease;
+    }
+
+    .scroll-indicator:hover {
+      background: var(--accent-dark);
+    }
+
+    .scroll-indicator::after {
+      content: "";
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.5); transform-origin: top; opacity: 0.5; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 36px 28px 56px;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      text-align: left;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-size: clamp(34px, 4.7vw, 58px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.48);
+    }
+
+    .hero-title .accent {
+      color: #ff9c73;
+    }
+
+    .hero-desc {
+      margin: 0 0 32px;
+      max-width: 680px;
+      font-size: clamp(15px, 1.2vw, 17px);
+      font-weight: 500;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Hero CTA Row */
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      background: rgba(9, 23, 45, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      transition: all 0.28s var(--ease);
+    }
+
+    .hero-btn:hover {
+      background: #ffffff;
+      color: var(--navy-deep);
+      border-color: #ffffff;
+    }
+
+    .hero-btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      padding: 12px 24px;
+    }
+
+    .hero-btn--primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .hero-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Slide Controls (Visible Arrows + Counter + Bar Dots) */
+    .hero-controls {
+      position: absolute;
+      right: 28px;
+      bottom: 132px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(9, 23, 45, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-arrow:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .hero-slide-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 122px;
+      justify-content: center;
+    }
+
+    .hero-slide-counter {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-dot {
+      width: 22px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 0;
+      padding: 0;
+      transition: background 0.3s ease, width 0.3s ease;
+    }
+
+    .hero-dot.is-active {
+      width: 36px;
+      background: var(--accent);
+    }
+
+    /* Reference Signature: Compact Bottom 4-Module Dock */
+    .hero-dock {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      background: rgba(9, 23, 45, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-dock-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero-tile {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 26px 18px;
+      color: #ffffff;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 3px solid transparent;
+      transition: background 0.28s var(--ease), border-color 0.28s var(--ease);
+    }
+
+    .hero-tile:last-child {
+      border-right: 0;
+    }
+
+    .hero-tile:hover {
+      background: rgba(232, 93, 42, 0.22);
+      border-top-color: var(--accent);
+    }
+
+    .hero-tile svg {
+      width: 32px;
+      height: 32px;
+      stroke: #ff9c73;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: transform 0.28s var(--ease), stroke 0.28s ease;
+    }
+
+    .hero-tile:hover svg {
+      stroke: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .hero-tile-label {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .hero-tile-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.62);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       3. About Section (White, Asymmetric 2-col)
+       ========================================= */
+    .about {
+      background: var(--bg-white);
+      padding: 112px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-targets {
+      margin-top: 34px;
+      border-top: 2px solid var(--navy-deep);
+    }
+
+    .about-target-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+    }
+
+    .about-target-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .about-target-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .about-media {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      box-shadow: 0 22px 48px rgba(9, 23, 45, 0.12);
+    }
+
+    .about-video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--navy-deep);
+    }
+
+    .about-video-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--navy-deep);
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .about-video-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+      transition: transform 0.6s var(--ease), filter 0.35s ease;
+    }
+
+    .about-video-trigger::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 23, 45, 0.24) 0%,
+        rgba(9, 23, 45, 0.36) 55%,
+        rgba(9, 23, 45, 0.72) 100%
+      );
+      z-index: 1;
+      transition: background 0.3s ease;
+    }
+
+    .about-video-trigger:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.06);
+    }
+
+    .about-video-trigger:hover::before {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 23, 45, 0.16) 0%,
+        rgba(9, 23, 45, 0.26) 55%,
+        rgba(9, 23, 45, 0.64) 100%
+      );
+    }
+
+    .about-video-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(9, 23, 45, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .about-video-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .about-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 12px rgba(232, 93, 42, 0.24), 0 14px 32px rgba(0, 0, 0, 0.35);
+      display: grid;
+      place-items: center;
+      transition: transform 0.3s var(--ease), background 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .about-video-trigger:hover .about-play-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--accent-dark);
+      box-shadow: 0 0 0 18px rgba(232, 93, 42, 0.28), 0 16px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    .about-play-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+      margin-left: 4px;
+    }
+
+    .about-video-caption {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ffffff;
+    }
+
+    .about-video-caption strong {
+      font-size: 15px;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .about-video-caption span {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      white-space: nowrap;
+    }
+
+    .about-video-box iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .about-flow-panel {
+      background: var(--navy-deep);
+      color: #ffffff;
+      padding: 32px 34px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-flow-panel::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(232, 93, 42, 0.16);
+      right: -50px;
+      bottom: -60px;
+      pointer-events: none;
+    }
+
+    .about-flow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-flow-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff9c73;
+      margin: 0;
+    }
+
+    .about-yt-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 2px;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .about-yt-link:hover {
+      color: #ff9c73;
+      border-color: #ff9c73;
+    }
+
+    .about-flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 16px 8px 10px 0;
+      border: 0;
+      border-top: 2px solid rgba(255, 255, 255, 0.24);
+      background: transparent;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .flow-step:hover {
+      border-top-color: rgba(255, 156, 115, 0.72);
+      transform: translateY(-2px);
+    }
+
+    .flow-step::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.38);
+      transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .flow-step.is-active {
+      border-top-color: var(--accent);
+    }
+
+    .flow-step.is-active::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(232, 93, 42, 0.32);
+      transform: scale(1.15);
+    }
+
+    .flow-step-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.56);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .flow-step.is-active .flow-step-code {
+      color: #ff9c73;
+    }
+
+    .flow-step-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.38;
+      transition: color 0.2s ease;
+    }
+
+    .flow-step.is-active .flow-step-name,
+    .flow-step:hover .flow-step-name {
+      color: #ffffff;
+    }
+
+    .flow-step-time {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .flow-step.is-active .flow-step-time {
+      color: #ff9c73;
+    }
+
+    /* Friendly local file:// fallback inside player box (prevents ugly YT Error 153) */
+    .about-file-fallback {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--navy-deep);
+      overflow: hidden;
+    }
+
+    .about-file-fallback img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.45);
+    }
+
+    .about-file-fallback-body {
+      position: absolute;
+      inset: 0;
+      padding: 24px;
+      background: rgba(9, 23, 45, 0.78);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      gap: 10px;
+    }
+
+    .about-file-fallback-body strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .about-file-fallback-body p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 420px;
+    }
+
+    .about-file-fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .about-file-fallback-btn {
+      padding: 9px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+    }
+
+    .about-file-fallback-btn--ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    /* =========================================
+       4. Core Services (Light Gray, Editorial Split)
+       ========================================= */
+    .services {
+      background: var(--bg-light);
+      padding: 112px 0;
+    }
+
+    .services-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .services-head .section-desc {
+      max-width: 520px;
+    }
+
+    /* Featured Photo Pair (2 major quoting modules) */
+    .service-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin-bottom: 52px;
+    }
+
+    .service-feature {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .service-feature:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 46px rgba(9, 23, 45, 0.09);
+    }
+
+    .service-feature-img {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--navy-deep);
+    }
+
+    .service-feature-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .service-feature:hover .service-feature-img img {
+      transform: scale(1.06);
+    }
+
+    .service-feature-img .plus-btn {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 52px;
+      height: 52px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 300;
+      line-height: 1;
+      transition: background 0.25s ease, transform 0.3s var(--ease);
+    }
+
+    .service-feature:hover .plus-btn {
+      background: var(--navy-deep);
+      transform: rotate(90deg);
+    }
+
+    .service-feature-body {
+      padding: 32px 32px 34px;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .service-feature-body h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .service-feature-body p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.72;
+    }
+
+    /* Editorial Module Rows (No boxed cards!) */
+    .service-rows {
+      border-top: 2px solid var(--navy-deep);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 90px minmax(200px, 260px) 1fr 56px;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 16px;
+      border-bottom: 1px solid #cbd4e1;
+      transition: background 0.3s ease, padding-left 0.3s var(--ease);
+    }
+
+    .service-row:hover {
+      background: rgba(255, 255, 255, 0.85);
+      padding-left: 26px;
+    }
+
+    .service-row-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .service-row-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .service-row-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .service-row-plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #b8c4d6;
+      display: grid;
+      place-items: center;
+      color: var(--navy-deep);
+      font-size: 22px;
+      font-weight: 300;
+      transition: all 0.28s var(--ease);
+    }
+
+    .service-row:hover .service-row-plus {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: rotate(90deg);
+    }
+
+    /* =========================================
+       5. Industries (Reference Signature: 5-col Full-bleed Seamless Strip!)
+       ========================================= */
+    .industries {
+      background: var(--bg-white);
+      padding-top: 96px;
+    }
+
+    .industries-head {
+      padding-bottom: 40px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .industries-head p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .industry-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+    }
+
+    .industry-col {
+      position: relative;
+      height: 490px;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 26px 0;
+      text-align: left;
+      border: 0;
+    }
+
+    .industry-col img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.7s var(--ease);
+      z-index: 0;
+    }
+
+    .industry-col::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 23, 45, 0.72) 0%,
+        rgba(9, 23, 45, 0.25) 45%,
+        rgba(9, 23, 45, 0.85) 100%
+      );
+      transition: background 0.35s ease;
+    }
+
+    .industry-col:hover img,
+    .industry-col:focus-visible img {
+      transform: scale(1.09);
+    }
+
+    .industry-col:hover::before,
+    .industry-col:focus-visible::before {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 23, 45, 0.84) 0%,
+        rgba(14, 34, 64, 0.56) 50%,
+        rgba(9, 23, 45, 0.92) 100%
+      );
+    }
+
+    .industry-col-top {
+      position: relative;
+      z-index: 2;
+    }
+
+    .industry-col-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff9c73;
+      margin-bottom: 10px;
+    }
+
+    .industry-col-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .industry-col-desc {
+      margin: 14px 0 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+
+    .industry-col:hover .industry-col-desc,
+    .industry-col:focus-visible .industry-col-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .industry-col-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-right: -26px;
+    }
+
+    .industry-col-vertical {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      padding: 20px 0 6px;
+    }
+
+    .industry-col.is-active img {
+      transform: scale(1.09);
+    }
+
+    .industry-col.is-active::before {
+      background: linear-gradient(
+        180deg,
+        rgba(9, 23, 45, 0.84) 0%,
+        rgba(14, 34, 64, 0.56) 50%,
+        rgba(9, 23, 45, 0.92) 100%
+      );
+    }
+
+    .industry-col.is-active .industry-col-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .industry-col.is-active .industry-col-plus {
+      background: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .industry-col-plus {
+      width: 52px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 300;
+      transition: background 0.3s ease, transform 0.35s var(--ease);
+    }
+
+    .industry-col:hover .industry-col-plus,
+    .industry-col:focus-visible .industry-col-plus {
+      background: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    /* =========================================
+       6. Features (Reference Signature: Deep Navy Band + Pop-out Center Block)
+       ========================================= */
+    .features {
+      position: relative;
+      background: var(--navy-band);
+      color: #ffffff;
+      padding: 118px 0;
+      overflow: hidden;
+    }
+
+    .features-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .features-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.14;
+      filter: grayscale(40%);
+    }
+
+    .features-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 49, 95, 0.88) 0%, rgba(11, 31, 61, 0.94) 100%);
+    }
+
+    .features-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .features-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 64px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .feature-block {
+      position: relative;
+      padding: 46px 34px 42px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(9, 23, 45, 0.42);
+      border-top: 2px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.35s var(--ease), background 0.35s ease;
+    }
+
+    .feature-block:hover {
+      transform: translateY(-6px);
+      background: rgba(9, 23, 45, 0.62);
+    }
+
+    .feature-block--center {
+      background: var(--accent);
+      border-top: 0;
+      transform: translateY(-18px);
+      box-shadow: 0 28px 60px rgba(9, 23, 45, 0.45);
+      overflow: hidden;
+    }
+
+    .feature-block--center::before {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      right: -50px;
+      bottom: -55px;
+      pointer-events: none;
+    }
+
+    .feature-block--center:hover {
+      background: var(--accent-dark);
+      transform: translateY(-24px);
+    }
+
+    .feature-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-block--center .feature-icon {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .feature-icon svg {
+      width: 30px;
+      height: 30px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature-step {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ff9c73;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-block--center .feature-step {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .feature-block h3 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.35;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-block p {
+      margin: 0;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.72;
+      position: relative;
+      z-index: 1;
+    }
+
+    .feature-block--center p {
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* =========================================
+       7. Program Screens Gallery (White, 1-col Big Viewer + Thumbnails)
+       ========================================= */
+    .screens {
+      background: var(--bg-white);
+      padding: 112px 0;
+    }
+
+    .screens-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 44px;
+    }
+
+    .screens-head .section-desc {
+      max-width: 520px;
+    }
+
+    .screen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .screen-tab {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .screen-tab:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .screen-tab.is-active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: #ffffff;
+    }
+
+    .screen-stage {
+      background: var(--bg-light);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .screen-stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--navy-deep);
+      color: #ffffff;
+    }
+
+    .stage-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .stage-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      display: block;
+    }
+
+    .stage-dots i:first-child {
+      background: var(--accent);
+    }
+
+    .stage-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-zoom-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 0;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .stage-zoom-btn:hover {
+      background: var(--accent);
+    }
+
+    .screen-stage-viewport {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eef1f6;
+      min-height: 440px;
+      padding: 28px;
+    }
+
+    .screen-stage-viewport img {
+      max-height: 540px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      box-shadow: 0 18px 44px rgba(9, 23, 45, 0.14);
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: opacity 0.25s ease;
+    }
+
+    .stage-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(9, 23, 45, 0.78);
+      color: #ffffff;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .stage-arrow:hover {
+      background: var(--accent);
+    }
+
+    .stage-arrow--prev { left: 18px; }
+    .stage-arrow--next { right: 18px; }
+
+    .screen-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 24px;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+    }
+
+    .screen-caption strong {
+      font-size: 16px;
+      color: var(--navy-deep);
+      display: block;
+    }
+
+    .screen-caption span {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .screen-counter {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .screen-thumbs {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .screen-thumb {
+      border: 2px solid transparent;
+      background: var(--bg-light);
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      opacity: 0.68;
+      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .screen-thumb:hover {
+      opacity: 0.95;
+      transform: translateY(-2px);
+    }
+
+    .screen-thumb.is-active {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+
+    .screen-thumb-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .screen-thumb-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .screen-thumb-label {
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #ffffff;
+    }
+
+    /* =========================================
+       8. Contact & Location (Light Gray, Split Form + Info/Map)
+       ========================================= */
+    .contact {
+      background: var(--bg-light);
+      padding: 112px 0;
+    }
+
+    .contact-head {
+      margin-bottom: 52px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-form {
+      background: #ffffff;
+      padding: 44px 40px;
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 18px 40px rgba(9, 23, 45, 0.05);
+    }
+
+    .contact-form h3 {
+      margin: 0 0 26px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid #cfd8e3;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: #fbfcfe;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(14, 34, 64, 0.09);
+      background: #ffffff;
+    }
+
+    .form-group textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px 24px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--navy-deep);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .form-submit:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .form-notice {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #eef4fb;
+      border-left: 3px solid var(--navy);
+      font-size: 14px;
+      color: var(--navy-deep);
+      line-height: 1.6;
+    }
+
+    .form-notice.is-visible {
+      display: block;
+    }
+
+    .form-notice a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Info Table (Clean divider lines, NO boxy cards) */
+    .contact-info-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--navy-deep);
+      margin-bottom: 24px;
+    }
+
+    .contact-info-table th,
+    .contact-info-table td {
+      padding: 16px 8px;
+      border-bottom: 1px solid #cbd4e1;
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+    }
+
+    .contact-info-table th {
+      width: 96px;
+      font-weight: 800;
+      color: var(--navy-deep);
+      white-space: nowrap;
+    }
+
+    .contact-info-table td {
+      color: var(--ink);
+    }
+
+    .contact-info-table a {
+      color: var(--navy-deep);
+      font-weight: 700;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-info-table a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tel-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .remote-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-bottom: 24px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .remote-btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .remote-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Interactive Architectural Map Card pointing to Naver Map */
+    .map-card {
+      display: block;
+      position: relative;
+      height: 230px;
+      background: var(--navy-deep);
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .map-card svg.map-grid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.28;
+    }
+
+    .map-card-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(9, 23, 45, 0.78) 0%, rgba(18, 49, 95, 0.56) 100%);
+    }
+
+    .map-pin-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ff9c73;
+    }
+
+    .map-pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(232, 93, 42, 0.28);
+    }
+
+    .map-address-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+
+    .map-open-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      padding-bottom: 3px;
+      width: fit-content;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .map-card:hover .map-open-cta {
+      color: #ff9c73;
+      border-color: #ff9c73;
+    }
+
+    /* =========================================
+       9. Footer (Reference Signature: Dark Charcoal + Curved Accent Blob + TOP Btn)
+       ========================================= */
+    .site-footer {
+      position: relative;
+      background: var(--charcoal);
+      color: rgba(255, 255, 255, 0.78);
+      overflow: hidden;
+    }
+
+    .footer-blob {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(232, 93, 42, 0.85) 0%, rgba(18, 49, 95, 0.82) 100%);
+      left: -120px;
+      bottom: -180px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 68px 28px 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .footer-brand-name {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-brand-sub {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+    }
+
+    .footer-details {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-meta {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer-meta strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .footer-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .footer-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .footer-copy {
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Floating TOP Button (Reference Signature) */
+    .top-btn {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--navy-deep);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(9, 23, 45, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      z-index: 900;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.25s ease;
+    }
+
+    .top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .top-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Lightbox Modal for Screen Inspection */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 13, 24, 0.92);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 86vh;
+      object-fit: contain;
+      background: #ffffff;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 22px;
+      right: 26px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(9, 23, 45, 0.7);
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* =========================================
+       Responsive Breakpoints
+       ========================================= */
+    @media (max-width: 1120px) {
+      .industry-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .industry-col {
+        height: 380px;
+      }
+
+      .screen-thumbs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .service-row {
+        grid-template-columns: 64px minmax(160px, 210px) 1fr 48px;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-desktop,
+      .header-actions .btn-pill {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+
+      .about-grid,
+      .contact-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .services-head,
+      .screens-head,
+      .industries-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .hero-dock-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-tile {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 18px 14px;
+        justify-content: flex-start;
+      }
+
+      .hero-tile:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .hero-controls {
+        right: 20px;
+        bottom: 166px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .feature-block--center {
+        transform: none;
+      }
+
+      .feature-block--center:hover {
+        transform: translateY(-4px);
+      }
+
+      .footer-blob {
+        width: 340px;
+        height: 340px;
+        left: -140px;
+        bottom: -200px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --header-h: 66px;
+      }
+
+      .container,
+      .header-inner,
+      .hero-content {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .about,
+      .services,
+      .features,
+      .screens,
+      .contact {
+        padding: 76px 0;
+      }
+
+      .industries {
+        padding-top: 72px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: calc(var(--header-h) + 32px) 0 0;
+      }
+
+      .hero-overlay {
+        background:
+          linear-gradient(180deg, rgba(9, 23, 45, 0.42) 0%, rgba(9, 23, 45, 0.28) 45%, rgba(9, 23, 45, 0.62) 100%);
+      }
+
+      .hero-main {
+        padding: 28px 20px 64px;
+      }
+
+      .hero-controls {
+        position: static;
+        width: fit-content;
+        margin: 0 20px 18px auto;
+      }
+
+      .hero-tile {
+        padding: 16px 12px;
+        gap: 10px;
+      }
+
+      .hero-tile svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .hero-tile-label {
+        font-size: 13px;
+      }
+
+      .hero-tile-sub {
+        display: none;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .about-flow-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .service-feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-row {
+        grid-template-columns: 44px 1fr;
+        gap: 8px 12px;
+        padding: 24px 4px;
+      }
+
+      .service-row:hover {
+        padding-left: 8px;
+      }
+
+      .service-row-desc {
+        grid-column: 2 / -1;
+      }
+
+      .service-row-plus {
+        display: none;
+      }
+
+      .industry-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .industry-col {
+        height: 280px;
+        padding: 28px 20px 0;
+      }
+
+      .industry-col-desc {
+        opacity: 1;
+        transform: none;
+      }
+
+      .industry-col-vertical {
+        padding: 16px 0 4px;
+      }
+
+      .industry-col-bottom {
+        margin-right: -20px;
+      }
+
+      .screen-stage-viewport {
+        min-height: 240px;
+        padding: 16px;
+      }
+
+      .stage-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+      }
+
+      .screen-caption {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .screen-thumbs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .contact-form {
+        padding: 28px 22px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .footer-inner {
+        padding: 52px 20px 44px;
+      }
+
+      .footer-brand {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .top-btn {
+        right: 16px;
+        bottom: 16px;
+        width: 46px;
+        height: 46px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="(주)레이저 소프트 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v8"/>
+            <path d="M8 6l4 4 4-4"/>
+            <path d="M4 18h16"/>
+            <path d="M7 14l5-4 5 4"/>
+          </svg>
+        </span>
+        <span>
+          (주)레이저 소프트
+          <span class="brand-sub">LASER SOFT</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="주 메뉴">
+        <a href="#about">소개</a>
+        <a href="#services">주요 기능</a>
+        <a href="#industries">적용 업종</a>
+        <a href="#features">특징</a>
+        <a href="#screens">프로그램 화면</a>
+        <a href="#contact">상담 신청</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn-pill">도입 상담</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="모바일 메뉴">
+      <a href="#about">소개 <span>→</span></a>
+      <a href="#services">주요 기능 <span>→</span></a>
+      <a href="#industries">적용 업종 <span>→</span></a>
+      <a href="#features">특징 <span>→</span></a>
+      <a href="#screens">프로그램 화면 <span>→</span></a>
+      <a href="#contact">오시는 길 · 상담 신청 <span>→</span></a>
+    </nav>
+    <div class="mobile-drawer-contact">
+      <a href="tel:01053876038" class="primary">전화 010-5387-6038</a>
+      <a href="tel:01093426038">전화 010-9342-6038</a>
+      <a href="mailto:lasersoft@naver.com">lasersoft@naver.com</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active">
+          <img src="img/새 폴더/메인배너_1_레이저절곡.jpg" alt="레이저 절곡 불꽃 현장 대표 사진">
+        </div>
+        <div class="hero-slide hero-slide--aux">
+          <img src="img/메인배너_2_용접판금.jpg" alt="용접·판금 현장 레이저 불꽃 슬라이드 사진">
+        </div>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <a href="#about" class="scroll-indicator" aria-label="아래 소개 섹션으로 이동">SCROLL DOWN</a>
+
+      <div class="hero-main">
+        <div class="hero-content">
+          <div class="hero-kicker">CAD 연동 제조업 자동견적 솔루션</div>
+          <h1 class="hero-title">
+            CAD 도면을 감싸면,<br>
+            <span class="accent">단가가 바로 나옵니다</span>
+          </h1>
+          <p class="hero-desc">
+            임가공(레이저 가공·절곡·판금·제관·용접) 제조업체를 위한 자동견적 프로그램입니다.<br>
+            수주부터 생산, 출하, 회계 마감까지 하나의 프로그램으로 연결해 관리합니다.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="hero-btn hero-btn--primary">상담 신청하기</a>
+            <a href="tel:01053876038" class="hero-btn">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              010-5387-6038
+            </a>
+            <a href="tel:01093426038" class="hero-btn">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              010-9342-6038
+            </a>
+            <a href="mailto:lasersoft@naver.com" class="hero-btn">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              이메일 문의하기
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visible Slide Controls -->
+      <div class="hero-controls" aria-label="배너 슬라이드 제어">
+        <button type="button" class="hero-arrow" id="heroPrevBtn" aria-label="이전 배너">‹</button>
+        <div class="hero-slide-meta">
+          <span class="hero-slide-counter" id="heroCounter">01 / 02</span>
+          <div class="hero-dots" aria-label="배너 슬라이드 선택">
+            <button type="button" class="hero-dot is-active" data-slide="0" aria-label="첫 번째 배너"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="두 번째 배너"></button>
+          </div>
+        </div>
+        <button type="button" class="hero-arrow" id="heroNextBtn" aria-label="다음 배너">›</button>
+      </div>
+
+      <!-- Compact Bottom 4-Module Dock -->
+      <div class="hero-dock">
+        <div class="hero-dock-inner">
+          <a href="#services" class="hero-tile">
+            <svg viewBox="0 0 48 48">
+              <rect x="6" y="8" width="36" height="24" rx="2"/>
+              <path d="M14 24l6-8 6 5 8-9"/>
+              <path d="M16 40h16M24 32v8"/>
+            </svg>
+            <span>
+              <span class="hero-tile-label">임가공 자동견적</span>
+              <span class="hero-tile-sub">CAD 단품 감싸기</span>
+            </span>
+          </a>
+          <a href="#services" class="hero-tile">
+            <svg viewBox="0 0 48 48">
+              <path d="M10 38V14l14-6 14 6v24"/>
+              <path d="M18 22h12M18 29h12M24 8v30"/>
+            </svg>
+            <span>
+              <span class="hero-tile-label">제작·용접 자동견적</span>
+              <span class="hero-tile-sub">공정별 자동 산출</span>
+            </span>
+          </a>
+          <a href="#services" class="hero-tile">
+            <svg viewBox="0 0 48 48">
+              <rect x="8" y="10" width="32" height="28" rx="2"/>
+              <path d="M8 18h32M18 10v28M26 26h8M26 32h6"/>
+            </svg>
+            <span>
+              <span class="hero-tile-label">수주·생산관리</span>
+              <span class="hero-tile-sub">B.O.M · 작업지시서</span>
+            </span>
+          </a>
+          <a href="#services" class="hero-tile">
+            <svg viewBox="0 0 48 48">
+              <path d="M10 38h28"/>
+              <rect x="12" y="24" width="6" height="14"/>
+              <rect x="21" y="16" width="6" height="22"/>
+              <rect x="30" y="10" width="6" height="28"/>
+            </svg>
+            <span>
+              <span class="hero-tile-label">회계관리</span>
+              <span class="hero-tile-sub">전표 전환 · 마감</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              ABOUT · 회사 소개
+            </div>
+            <h2 class="section-title">제조 현장의 복잡한<br>견적·공정 관리를 단순하게</h2>
+            <p class="section-desc">
+              (주)레이저 소프트는 레이저 가공부터 용접, 출하까지 제조업 전반의 업무를 쉽고 빠르게 처리할 수 있도록 돕는 소프트웨어 기업입니다.<br>
+              과거 자료 검색과 거래처별 단가 관리로 견적 담당자의 반복 업무를 줄입니다.
+            </p>
+
+            <div class="about-targets" aria-label="도입 대상">
+              <div class="about-target-row">
+                <span class="about-target-num">대상 01</span>
+                <span class="about-target-text">레이저가공·절곡·판금·제관·용접 대표님</span>
+              </div>
+              <div class="about-target-row">
+                <span class="about-target-num">대상 02</span>
+                <span class="about-target-text">견적·영업 담당자</span>
+              </div>
+              <div class="about-target-row">
+                <span class="about-target-num">대상 03</span>
+                <span class="about-target-text">CAD 도면 작업자</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-media reveal reveal-delay-1">
+            <div class="about-video-box" id="aboutVideoBox">
+              <button type="button" class="about-video-trigger" id="aboutVideoBtn" aria-label="레이저 소프트 소개 영상 재생">
+                <img id="aboutPosterImg" src="img/상단배너_5_회계관리.jpg" alt="노트북으로 회계 및 견적 업무를 처리하는 화면과 소개 영상 썸네일">
+                <span class="about-video-badge" id="aboutVideoBadge">STEP 01 · 소개 영상</span>
+                <span class="about-play-btn" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+                <span class="about-video-caption">
+                  <strong id="aboutVideoTitle">CAD 도면 감싸기 시연 (0:14)</strong>
+                  <span>클릭해서 바로 재생 ▶</span>
+                </span>
+              </button>
+            </div>
+            <div class="about-flow-panel">
+              <div class="about-flow-head">
+                <p class="about-flow-title">통합 업무 흐름 · 단계별 영상 보기</p>
+                <a href="https://www.youtube.com/watch?v=ZmjpZV2EKqw" id="aboutYtLink" target="_blank" rel="noopener noreferrer" class="about-yt-link">현재 영상 YouTube에서 보기 ↗</a>
+              </div>
+              <div class="about-flow-steps" role="tablist" aria-label="통합 업무 흐름 영상 단계 선택">
+                <button type="button" class="flow-step is-active" role="tab" aria-selected="true" data-step="0">
+                  <div class="flow-step-code">STEP 01</div>
+                  <div class="flow-step-name">CAD 도면<br>감싸기</div>
+                  <span class="flow-step-time">영상 0:14</span>
+                </button>
+                <button type="button" class="flow-step" role="tab" aria-selected="false" data-step="1">
+                  <div class="flow-step-code">STEP 02</div>
+                  <div class="flow-step-name">자동 단가<br>산출</div>
+                  <span class="flow-step-time">영상 0:33</span>
+                </button>
+                <button type="button" class="flow-step" role="tab" aria-selected="false" data-step="2">
+                  <div class="flow-step-code">STEP 03</div>
+                  <div class="flow-step-name">수주·생산<br>출하 관리</div>
+                  <span class="flow-step-time">영상 3:50</span>
+                </button>
+                <button type="button" class="flow-step" role="tab" aria-selected="false" data-step="3">
+                  <div class="flow-step-code">STEP 04</div>
+                  <div class="flow-step-name">회계 전표<br>마감 처리</div>
+                  <span class="flow-step-time">영상 2:58</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Core Services Section -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services-head reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              CORE MODULES · 주요 기능
+            </div>
+            <h2 class="section-title" style="margin-bottom:0;">견적부터 수주·생산·회계까지<br>한 번에</h2>
+          </div>
+          <p class="section-desc">
+            임가공과 제작·용접 견적은 물론, 수주·생산·회계 관리 기능을 모듈별로 제공합니다.<br>
+            레이저·절곡, 제작·판금, 워터젯, 모형절단, 플라즈마 업체에 바로 적용할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 2 Photo-led Quoting Modules -->
+        <div class="service-feature-grid">
+          <article class="service-feature reveal">
+            <a href="#screens" data-jump-screen="1" class="service-feature-img" aria-label="임가공 자동견적 화면 보기">
+              <img src="img/주요서비스_1_임가공.jpg" alt="임가공 레이저 가공 서비스">
+              <span class="plus-btn" aria-hidden="true">+</span>
+            </a>
+            <div class="service-feature-body">
+              <span class="service-tag">MODULE 01 · 임가공</span>
+              <h3>임가공 자동견적</h3>
+              <p>CAD에서 단품을 감싸면 소재비·레이저가공비·절곡비 자동 산출 및 거래명세표 출력</p>
+            </div>
+          </article>
+
+          <article class="service-feature reveal reveal-delay-1">
+            <a href="#screens" data-jump-screen="4" class="service-feature-img" aria-label="제작·용접 자동견적 화면 보기">
+              <img src="img/주요서비스_2_제작용접.jpg" alt="제작·용접 자동견적 서비스">
+              <span class="plus-btn" aria-hidden="true">+</span>
+            </a>
+            <div class="service-feature-body">
+              <span class="service-tag">MODULE 02 · 제작·용접</span>
+              <h3>제작·용접 자동견적</h3>
+              <p>소재비·가공비·Tap류·후처리1·후처리2·로링비·샤링비·파이프레이저·용접비 자동 산출</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2 Editorial Module Rows (No boxed cards) -->
+        <div class="service-rows">
+          <a href="#screens" data-jump-screen="5" class="service-row reveal">
+            <span class="service-row-num">03</span>
+            <h3 class="service-row-title">수주·생산관리</h3>
+            <p class="service-row-desc">B.O.M 관리, 작업지시서·라벨지·납품내역서 연동 자동 출력, 레이저 작업 계획 관리</p>
+            <span class="service-row-plus" aria-hidden="true">+</span>
+          </a>
+          <a href="#screens" data-jump-screen="7" class="service-row reveal reveal-delay-1">
+            <span class="service-row-num">04</span>
+            <h3 class="service-row-title">회계관리</h3>
+            <p class="service-row-desc">견적 프로그램과 연동해 전표 전환 및 마감 처리 지원</p>
+            <span class="service-row-plus" aria-hidden="true">+</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-2. Industries (Reference Signature: 5-col Seamless Vertical Photo Strip) -->
+    <section class="industries" id="industries">
+      <div class="container industries-head reveal">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            INDUSTRIES · 적용 업종
+          </div>
+          <h2 class="section-title" style="margin-bottom:0;">5가지 가공 업종에 바로 적용</h2>
+        </div>
+        <p>카드를 올리거나 선택하면 적용 범위를 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="industry-strip">
+        <button type="button" class="industry-col">
+          <img src="img/업종_1_레이저절곡.jpg" alt="레이저·절곡 업종 현장 사진">
+          <div class="industry-col-top">
+            <span class="industry-col-num">01</span>
+            <h3 class="industry-col-title">레이저·절곡</h3>
+            <p class="industry-col-desc">단품 도면 감싸기 기반 소재비·레이저가공비·절곡비 자동 산출</p>
+          </div>
+          <div class="industry-col-bottom">
+            <span class="industry-col-vertical">LASER &amp; BENDING</span>
+            <span class="industry-col-plus" aria-hidden="true">+</span>
+          </div>
+        </button>
+
+        <button type="button" class="industry-col">
+          <img src="img/업종_2_제작판금.jpg" alt="제작·판금 업종 현장 사진">
+          <div class="industry-col-top">
+            <span class="industry-col-num">02</span>
+            <h3 class="industry-col-title">제작·판금</h3>
+            <p class="industry-col-desc">Tap류·후처리·로링·샤링·용접 공정을 통합한 제작 견적 산출</p>
+          </div>
+          <div class="industry-col-bottom">
+            <span class="industry-col-vertical">FABRICATION</span>
+            <span class="industry-col-plus" aria-hidden="true">+</span>
+          </div>
+        </button>
+
+        <button type="button" class="industry-col">
+          <img src="img/업종_3_워터젯.jpg" alt="워터젯 업종 현장 사진">
+          <div class="industry-col-top">
+            <span class="industry-col-num">03</span>
+            <h3 class="industry-col-title">워터젯</h3>
+            <p class="industry-col-desc">도면 수치 인식으로 절단 길이와 소재비 기반 단가 자동 계산</p>
+          </div>
+          <div class="industry-col-bottom">
+            <span class="industry-col-vertical">WATERJET</span>
+            <span class="industry-col-plus" aria-hidden="true">+</span>
+          </div>
+        </button>
+
+        <button type="button" class="industry-col">
+          <img src="img/업종_4_모형절단.jpg" alt="모형절단 업종 현장 사진">
+          <div class="industry-col-top">
+            <span class="industry-col-num">04</span>
+            <h3 class="industry-col-title">모형절단</h3>
+            <p class="industry-col-desc">복잡한 형상 도면도 거래처별 단가 기준에 맞춰 빠르게 견적화</p>
+          </div>
+          <div class="industry-col-bottom">
+            <span class="industry-col-vertical">SHAPE CUTTING</span>
+            <span class="industry-col-plus" aria-hidden="true">+</span>
+          </div>
+        </button>
+
+        <button type="button" class="industry-col">
+          <img src="img/업종_5_플라즈마.jpg" alt="플라즈마 업종 현장 사진">
+          <div class="industry-col-top">
+            <span class="industry-col-num">05</span>
+            <h3 class="industry-col-title">플라즈마</h3>
+            <p class="industry-col-desc">가공 조건과 과거 자료 검색을 연동해 반복 견적 시간을 절감</p>
+          </div>
+          <div class="industry-col-bottom">
+            <span class="industry-col-vertical">PLASMA</span>
+            <span class="industry-col-plus" aria-hidden="true">+</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. Features (Reference Signature: Deep Navy Band + Elevated Center Card) -->
+    <section class="features" id="features">
+      <div class="features-bg" aria-hidden="true">
+        <img src="img/상단배너_7_수주관리.jpg" alt="수주 및 차트 문서 작업 배경">
+      </div>
+      <div class="container features-inner">
+        <div class="features-head reveal">
+          <div class="eyebrow eyebrow--light">
+            <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            WHY LASER SOFT
+          </div>
+          <h2 class="section-title section-title--light">레이저소프트를 선택하는 이유</h2>
+          <p class="section-desc section-desc--light">
+            현장에서 바로 쓸 수 있는 실무 중심 기능을 기본으로 제공합니다.<br>
+            복잡한 설정 없이 거래처별 단가와 담당자별 견적서를 안정적으로 관리합니다.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-block reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <rect x="4" y="6" width="24" height="18" rx="2"/>
+                <path d="M9 19l4-5 4 3 6-7"/>
+                <path d="M11 28h10M16 24v4"/>
+              </svg>
+            </div>
+            <span class="feature-step">FEATURE 01</span>
+            <h3>CAD 연동 자동 단가 산출</h3>
+            <p>AutoCAD 상에서 수치를 인식해 소재비·가공비·후처리비를 자동으로 계산합니다.</p>
+          </div>
+
+          <div class="feature-block feature-block--center reveal reveal-delay-1">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="11" cy="11" r="4"/>
+                <circle cx="22" cy="12" r="3"/>
+                <path d="M4 25c0-4 3-7 7-7s7 3 7 7"/>
+                <path d="M19 25c0-3 2-5.5 5-5.5s4.5 2.5 4.5 5.5"/>
+              </svg>
+            </div>
+            <span class="feature-step">FEATURE 02</span>
+            <h3>5카피 기본 제공</h3>
+            <p>하나의 도입으로 5카피를 기본 제공하며, 담당자별 견적서를 분리해 관리할 수 있습니다.</p>
+          </div>
+
+          <div class="feature-block reveal reveal-delay-2">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M26 16a10 10 0 1 1-3-7.1"/>
+                <path d="M26 6v6h-6"/>
+                <path d="M11 16h10M16 11v10"/>
+              </svg>
+            </div>
+            <span class="feature-step">FEATURE 03</span>
+            <h3>자동 업그레이드 &amp; 기초 Data</h3>
+            <p>기초 데이터 제공과 자동 업그레이드, 과거 자료 검색 기능을 지원합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Program Screens Gallery -->
+    <section class="screens" id="screens">
+      <div class="container">
+        <div class="screens-head reveal">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              PROGRAM SCREENS · 실제 화면
+            </div>
+            <h2 class="section-title" style="margin-bottom:0;">실제 프로그램 화면으로<br>확인하세요</h2>
+          </div>
+          <p class="section-desc">
+            CAD 도면 감싸기부터 프로그램 가져오기, 거래명세표 출력까지의 실제 작업 흐름입니다.<br>
+            임가공·제작·수주·생산·회계 관리 화면을 한눈에 살펴볼 수 있습니다.
+          </p>
+        </div>
+
+        <div class="screen-tabs" id="screenTabs" role="tablist" aria-label="프로그램 화면 선택">
+          <button type="button" class="screen-tab is-active" role="tab" aria-selected="true" data-index="0">견적 메인 통합</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-index="1">1. CAD 감싸기</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-index="2">2. 프로그램 가져오기</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-index="3">3. 거래명세표 출력</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-index="4">제작·용접 견적</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-index="5">수주관리</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-index="6">생산관리</button>
+          <button type="button" class="screen-tab" role="tab" aria-selected="false" data-index="7">회계관리</button>
+        </div>
+
+        <div class="screen-stage reveal">
+          <div class="screen-stage-bar">
+            <div class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="stage-title" id="stageTitle">견적 메인 통합 화면</span>
+            <button type="button" class="stage-zoom-btn" id="stageZoomBtn">크게 보기</button>
+          </div>
+
+          <div class="screen-stage-viewport">
+            <button type="button" class="stage-arrow stage-arrow--prev" id="prevScreenBtn" aria-label="이전 화면">‹</button>
+            <img id="stageImage" src="img/화면_메인_견적화면.jpg" alt="견적 메인 통합 화면">
+            <button type="button" class="stage-arrow stage-arrow--next" id="nextScreenBtn" aria-label="다음 화면">›</button>
+          </div>
+
+          <div class="screen-caption">
+            <div>
+              <strong id="captionTitle">견적 메인 통합 화면</strong>
+              <span id="captionDesc">CAD 도면 감싸기, 견적 계산, 거래명세표 출력을 하나로 연결한 통합 작업 화면</span>
+            </div>
+            <span class="screen-counter" id="screenCounter">01 / 08</span>
+          </div>
+        </div>
+
+        <div class="screen-thumbs" id="screenThumbs" aria-label="화면 썸네일 목록">
+          <button type="button" class="screen-thumb is-active" data-index="0">
+            <span class="screen-thumb-img"><img src="img/화면_메인_견적화면.jpg" alt="견적 메인 통합 화면"></span>
+            <span class="screen-thumb-label">견적 메인</span>
+          </button>
+          <button type="button" class="screen-thumb" data-index="1">
+            <span class="screen-thumb-img"><img src="img/화면_임가공_1_CAD감싸기.jpg" alt="CAD 도면 감싸기 화면"></span>
+            <span class="screen-thumb-label">CAD 감싸기</span>
+          </button>
+          <button type="button" class="screen-thumb" data-index="2">
+            <span class="screen-thumb-img"><img src="img/화면_임가공_2_프로그램가져오기.jpg" alt="프로그램 가져오기 화면"></span>
+            <span class="screen-thumb-label">가져오기</span>
+          </button>
+          <button type="button" class="screen-thumb" data-index="3">
+            <span class="screen-thumb-img"><img src="img/화면_임가공_3_거래명세표출력.jpg" alt="거래명세표 출력 화면"></span>
+            <span class="screen-thumb-label">거래명세표</span>
+          </button>
+          <button type="button" class="screen-thumb" data-index="4">
+            <span class="screen-thumb-img"><img src="img/화면_제작용접견적.jpg" alt="제작·용접 견적 화면"></span>
+            <span class="screen-thumb-label">제작·용접</span>
+          </button>
+          <button type="button" class="screen-thumb" data-index="5">
+            <span class="screen-thumb-img"><img src="img/화면_수주관리.jpg" alt="수주관리 화면"></span>
+            <span class="screen-thumb-label">수주관리</span>
+          </button>
+          <button type="button" class="screen-thumb" data-index="6">
+            <span class="screen-thumb-img"><img src="img/화면_생산관리.jpg" alt="생산관리 화면"></span>
+            <span class="screen-thumb-label">생산관리</span>
+          </button>
+          <button type="button" class="screen-thumb" data-index="7">
+            <span class="screen-thumb-img"><img src="img/화면_회계관리.jpg" alt="회계관리 화면"></span>
+            <span class="screen-thumb-label">회계관리</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact & Location Section -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-head reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            CONTACT · 도입 문의
+          </div>
+          <h2 class="section-title">도입 문의 및 상담 신청</h2>
+          <p class="section-desc">
+            전화, 이메일 또는 아래 상담 신청 양식으로 문의해 주세요.<br>
+            원격지원 프로그램 안내와 도입 상담을 진행해 드립니다.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Consultation Form -->
+          <form class="contact-form reveal" id="inquiryForm">
+            <h3>상담 신청 양식</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="company">업체명 *</label>
+                <input type="text" id="company" name="company" placeholder="예: (주)OOO정밀" required>
+              </div>
+              <div class="form-group">
+                <label for="manager">담당자명 *</label>
+                <input type="text" id="manager" name="manager" placeholder="성함을 입력해 주세요" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">연락처 *</label>
+                <input type="tel" id="phone" name="phone" placeholder="예: 010-0000-0000" required>
+              </div>
+              <div class="form-group">
+                <label for="email">이메일</label>
+                <input type="email" id="email" name="email" placeholder="예: name@company.co.kr">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">문의 내용 *</label>
+              <textarea id="message" name="message" placeholder="업종(레이저·절곡·판금·용접 등)과 문의하실 내용을 남겨 주세요." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">상담 신청하기</button>
+            <div class="form-notice" id="formNotice" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Right: Contact Table + Remote Support + Naver Map -->
+          <div class="reveal reveal-delay-1">
+            <table class="contact-info-table" aria-label="회사 연락처 정보">
+              <tbody>
+                <tr>
+                  <th scope="row">주소</th>
+                  <td>
+                    <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EB%A7%88%EC%9C%A0%EB%A1%9C70%EB%B2%88%EA%B8%B8%2041" target="_blank" rel="noopener noreferrer">
+                      경기도 시흥시 마유로70번길 41, 3마 714호
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">전화</th>
+                  <td>
+                    <div class="tel-pair">
+                      <a href="tel:01053876038">010-5387-6038</a>
+                      <a href="tel:01093426038">010-9342-6038</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">팩스</th>
+                  <td>031-624-1224</td>
+                </tr>
+                <tr>
+                  <th scope="row">이메일</th>
+                  <td><a href="mailto:lasersoft@naver.com">lasersoft@naver.com</a></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <a href="http://www.lasersoft.co.kr/lasersoft.zip" class="remote-btn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              원격지원 프로그램 다운로드 (lasersoft.zip)
+            </a>
+
+            <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EB%A7%88%EC%9C%A0%EB%A1%9C70%EB%B2%88%EA%B8%B8%2041" class="map-card" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도로 오시는 길 열기">
+              <svg class="map-grid" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 40h600M0 100h600M0 160h600M0 210h600M80 0v240M190 0v240M310 0v240M430 0v240M540 0v240" stroke="#9ec0f2" stroke-width="1"/>
+                <path d="M0 185L190 120L370 155L600 60" stroke="#e85d2a" stroke-width="3" fill="none"/>
+                <path d="M120 0L280 240" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+              </svg>
+              <div class="map-card-content">
+                <span class="map-pin-row">
+                  <span class="map-pin-dot" aria-hidden="true"></span>
+                  NAVER MAP · 오시는 길
+                </span>
+                <div>
+                  <p class="map-address-title">경기도 시흥시 마유로70번길 41,<br>3마 714호</p>
+                  <span class="map-open-cta">네이버 지도에서 위치 보기 →</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="footer-blob" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="img/회사로고_회사개요.jpg" alt="(주)레이저 소프트 로고" class="footer-logo">
+        <div>
+          <p class="footer-brand-name">(주)레이저 소프트</p>
+          <p class="footer-brand-sub">CAD 연동 자동견적 · 수주 · 생산 · 회계 통합 솔루션</p>
+        </div>
+      </div>
+
+      <div class="footer-details">
+        <p class="footer-meta">
+          <strong>대표</strong>: 강선하 &nbsp;|&nbsp; <strong>사업자등록번호</strong>: 587-88-02707 &nbsp;|&nbsp; 경기도 시흥시 마유로70번길 41, 3마 714호<br>
+          <strong>전화</strong>: <a href="tel:01053876038">010-5387-6038</a>, <a href="tel:01093426038">010-9342-6038</a> &nbsp;|&nbsp; <strong>팩스</strong>: 031-624-1224 &nbsp;|&nbsp; <strong>이메일</strong>: <a href="mailto:lasersoft@naver.com">lasersoft@naver.com</a>
+        </p>
+
+        <div class="footer-shortcuts">
+          <a href="tel:01053876038" class="footer-btn">전화 010-5387-6038</a>
+          <a href="tel:01093426038" class="footer-btn">전화 010-9342-6038</a>
+          <a href="mailto:lasersoft@naver.com" class="footer-btn">이메일 문의</a>
+        </div>
+
+        <div class="footer-copy">© (주)레이저 소프트. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating TOP Button -->
+  <button type="button" class="top-btn" id="topBtn" aria-label="맨 위로 이동">
+    ↑<br>TOP
+  </button>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="프로그램 화면 확대 보기">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">×</button>
+    <img id="lightboxImg" src="img/화면_메인_견적화면.jpg" alt="">
+  </div>
+
+  <script>
+    (function () {
+      // 1. Sticky Header & TOP Button
+      const header = document.getElementById("siteHeader");
+      const topBtn = document.getElementById("topBtn");
+      const navLinks = Array.from(document.querySelectorAll(".nav-desktop a"));
+      const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+      function handleScroll() {
+        const y = window.scrollY;
+        header.classList.toggle("is-scrolled", y > 48);
+        topBtn.classList.toggle("is-visible", y > 480);
+
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (y + 140 >= sec.offsetTop) currentId = sec.id;
+        });
+        navLinks.forEach((a) => {
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + currentId);
+        });
+      }
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // 2. Mobile Drawer
+      const hamburger = document.getElementById("hamburgerBtn");
+      const drawer = document.getElementById("mobileDrawer");
+
+      function setDrawer(open) {
+        header.classList.toggle("menu-open", open);
+        hamburger.classList.toggle("is-open", open);
+        drawer.classList.toggle("is-open", open);
+        hamburger.setAttribute("aria-expanded", String(open));
+        drawer.setAttribute("aria-hidden", String(!open));
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      hamburger.addEventListener("click", () => {
+        setDrawer(!drawer.classList.contains("is-open"));
+      });
+
+      drawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setDrawer(false));
+      });
+
+      // 3. Hero Slideshow
+      const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
+      const heroDots = Array.from(document.querySelectorAll(".hero-dot"));
+      const heroCounter = document.getElementById("heroCounter");
+      let heroIndex = 0;
+      let heroTimer;
+
+      function showHeroSlide(idx) {
+        heroIndex = (idx + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((s, i) => s.classList.toggle("is-active", i === heroIndex));
+        heroDots.forEach((d, i) => d.classList.toggle("is-active", i === heroIndex));
+        if (heroCounter) {
+          heroCounter.textContent = String(heroIndex + 1).padStart(2, "0") + " / 0" + heroSlides.length;
+        }
+      }
+
+      function startHeroAuto() {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => showHeroSlide(heroIndex + 1), 4800);
+      }
+
+      heroDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          showHeroSlide(Number(dot.dataset.slide));
+          startHeroAuto();
+        });
+      });
+
+      document.getElementById("heroPrevBtn").addEventListener("click", () => {
+        showHeroSlide(heroIndex - 1);
+        startHeroAuto();
+      });
+
+      document.getElementById("heroNextBtn").addEventListener("click", () => {
+        showHeroSlide(heroIndex + 1);
+        startHeroAuto();
+      });
+
+      startHeroAuto();
+
+      // 4. About Section Interactive 4-Step YouTube Player
+      const aboutVideoBox = document.getElementById("aboutVideoBox");
+      const aboutYtLink = document.getElementById("aboutYtLink");
+      const flowSteps = Array.from(document.querySelectorAll(".flow-step"));
+
+      const flowVideoData = [
+        {
+          id: "ZmjpZV2EKqw",
+          badge: "STEP 01 · CAD 도면 감싸기",
+          title: "CAD 도면 감싸기 시연 (0:14)",
+          poster: "img/상단배너_5_회계관리.jpg",
+          fallbackImg: "img/화면_임가공_1_CAD감싸기.jpg"
+        },
+        {
+          id: "LMDl51keTbk",
+          badge: "STEP 02 · 자동 단가 산출",
+          title: "임가공 견적·거래명세표 산출 시연 (0:33)",
+          poster: "img/화면_임가공_2_프로그램가져오기.jpg",
+          fallbackImg: "img/화면_임가공_2_프로그램가져오기.jpg"
+        },
+        {
+          id: "hrYOWwjPYww",
+          badge: "STEP 03 · 수주·생산 출하 관리",
+          title: "제작·용접 공정 단가 관리 시연 (3:50)",
+          poster: "img/화면_수주관리.jpg",
+          fallbackImg: "img/화면_수주관리.jpg"
+        },
+        {
+          id: "5ektNrnzPlk",
+          badge: "STEP 04 · 회계 전표 마감 처리",
+          title: "통합 견적·명세서 출력 시연 (2:58)",
+          poster: "img/화면_회계관리.jpg",
+          fallbackImg: "img/화면_회계관리.jpg"
+        }
+      ];
+
+      let activeFlowIdx = 0;
+
+      function setActiveFlowStep(idx) {
+        activeFlowIdx = idx;
+        flowSteps.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        if (aboutYtLink) {
+          aboutYtLink.href = "https://www.youtube.com/watch?v=" + flowVideoData[idx].id;
+        }
+      }
+
+      function playFlowVideo(idx) {
+        const item = flowVideoData[idx];
+        setActiveFlowStep(idx);
+        if (!aboutVideoBox) return;
+
+        // YouTube strictly blocks iframe embeds opened directly via file:// (Error 153).
+        if (window.location.protocol === "file:") {
+          aboutVideoBox.innerHTML =
+            '<div class="about-file-fallback">' +
+              '<img src="' + item.fallbackImg + '" alt="' + item.title + '">' +
+              '<div class="about-file-fallback-body">' +
+                '<strong>' + item.badge + '</strong>' +
+                '<p>현재 로컬 파일(file://)로 열려 있어 YouTube가 임베드 재생을 차단합니다(오류 153). ' +
+                '웹 서버(http://localhost 또는 Vercel 배포 주소)로 열면 이 화면 안에서 바로 재생됩니다.</p>' +
+                '<div class="about-file-fallback-actions">' +
+                  '<a href="https://www.youtube.com/watch?v=' + item.id + '" target="_blank" rel="noopener noreferrer" class="about-file-fallback-btn">YouTube에서 바로 보기 ↗</a>' +
+                  '<button type="button" class="about-file-fallback-btn about-file-fallback-btn--ghost" id="aboutResetPosterBtn">썸네일로 돌아가기</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          const resetBtn = document.getElementById("aboutResetPosterBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => renderFlowPoster(idx));
+          }
+          return;
+        }
+
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube.com/embed/" + item.id + "?autoplay=1&rel=0&playsinline=1";
+        iframe.title = "(주)레이저 소프트 - " + item.title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        aboutVideoBox.innerHTML = "";
+        aboutVideoBox.appendChild(iframe);
+      }
+
+      function renderFlowPoster(idx) {
+        const item = flowVideoData[idx];
+        setActiveFlowStep(idx);
+        if (!aboutVideoBox) return;
+        aboutVideoBox.innerHTML =
+          '<button type="button" class="about-video-trigger" id="aboutVideoBtn" aria-label="' + item.title + ' 재생">' +
+            '<img id="aboutPosterImg" src="' + item.poster + '" alt="' + item.title + '">' +
+            '<span class="about-video-badge" id="aboutVideoBadge">' + item.badge + '</span>' +
+            '<span class="about-play-btn" aria-hidden="true">' +
+              '<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>' +
+            '</span>' +
+            '<span class="about-video-caption">' +
+              '<strong id="aboutVideoTitle">' + item.title + '</strong>' +
+              '<span>클릭해서 바로 재생 ▶</span>' +
+            '</span>' +
+          '</button>';
+        const btn = document.getElementById("aboutVideoBtn");
+        if (btn) btn.addEventListener("click", () => playFlowVideo(activeFlowIdx));
+      }
+
+      const initialVideoBtn = document.getElementById("aboutVideoBtn");
+      if (initialVideoBtn) {
+        initialVideoBtn.addEventListener("click", () => playFlowVideo(activeFlowIdx));
+      }
+
+      flowSteps.forEach((stepBtn) => {
+        stepBtn.addEventListener("click", () => {
+          const idx = Number(stepBtn.dataset.step);
+          playFlowVideo(idx);
+        });
+      });
+
+      // 5. Industry Column Touch Toggle
+      const industryCols = Array.from(document.querySelectorAll(".industry-col"));
+      industryCols.forEach((col) => {
+        col.addEventListener("click", () => {
+          const wasActive = col.classList.contains("is-active");
+          industryCols.forEach((c) => c.classList.remove("is-active"));
+          if (!wasActive) col.classList.add("is-active");
+        });
+      });
+
+      // 5. Reveal on Scroll
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealItems.forEach((el) => io.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // 5. Program Screens Gallery
+      const screenData = [
+        {
+          src: "img/화면_메인_견적화면.jpg",
+          title: "견적 메인 통합 화면",
+          desc: "CAD 도면 감싸기, 견적 계산, 거래명세표 출력을 하나로 연결한 통합 작업 화면"
+        },
+        {
+          src: "img/화면_임가공_1_CAD감싸기.jpg",
+          title: "임가공 ① CAD 도면 감싸기",
+          desc: "CAD 상에서 단품 도면을 감싸 치수·두께·절단 길이 수치를 자동으로 인식합니다"
+        },
+        {
+          src: "img/화면_임가공_2_프로그램가져오기.jpg",
+          title: "임가공 ② 프로그램 가져오기",
+          desc: "인식된 도면 데이터를 불러와 소재비·레이저가공비·절곡비를 자동으로 산출합니다"
+        },
+        {
+          src: "img/화면_임가공_3_거래명세표출력.jpg",
+          title: "임가공 ③ 거래명세표 출력",
+          desc: "산출된 견적 내역을 거래명세표 미리보기로 확인하고 바로 출력·전송합니다"
+        },
+        {
+          src: "img/화면_제작용접견적.jpg",
+          title: "제작·용접 자동견적 화면",
+          desc: "소재비·가공비·Tap류·후처리·로링·샤링·파이프레이저·용접비를 통합 계산합니다"
+        },
+        {
+          src: "img/화면_수주관리.jpg",
+          title: "수주관리 화면",
+          desc: "견적에서 수주서로 연동해 접수일·납기일·품번·공정별 체크리스트를 관리합니다"
+        },
+        {
+          src: "img/화면_생산관리.jpg",
+          title: "생산관리 화면",
+          desc: "설계부터 레이저·디버링·절곡·용접·후처리·조립·포장·출하까지 작업 계획을 관리합니다"
+        },
+        {
+          src: "img/화면_회계관리.jpg",
+          title: "회계관리 화면",
+          desc: "견적 프로그램과 연동해 전표 전환, 거래처별 조회 및 마감 처리를 지원합니다"
+        }
+      ];
+
+      const stageTitle = document.getElementById("stageTitle");
+      const stageImage = document.getElementById("stageImage");
+      const captionTitle = document.getElementById("captionTitle");
+      const captionDesc = document.getElementById("captionDesc");
+      const screenCounter = document.getElementById("screenCounter");
+      const tabs = Array.from(document.querySelectorAll(".screen-tab"));
+      const thumbs = Array.from(document.querySelectorAll(".screen-thumb"));
+      let activeScreen = 0;
+
+      function selectScreen(idx) {
+        activeScreen = (idx + screenData.length) % screenData.length;
+        const item = screenData[activeScreen];
+        stageImage.style.opacity = "0.25";
+        setTimeout(() => {
+          stageImage.src = item.src;
+          stageImage.alt = item.title;
+          stageImage.style.opacity = "1";
+        }, 120);
+        stageTitle.textContent = item.title;
+        captionTitle.textContent = item.title;
+        captionDesc.textContent = item.desc;
+        screenCounter.textContent = String(activeScreen + 1).padStart(2, "0") + " / 0" + screenData.length;
+
+        tabs.forEach((t, i) => {
+          const active = i === activeScreen;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        thumbs.forEach((th, i) => th.classList.toggle("is-active", i === activeScreen));
+      }
+
+      tabs.forEach((t) => t.addEventListener("click", () => selectScreen(Number(t.dataset.index))));
+      thumbs.forEach((th) => th.addEventListener("click", () => selectScreen(Number(th.dataset.index))));
+      document.getElementById("prevScreenBtn").addEventListener("click", () => selectScreen(activeScreen - 1));
+      document.getElementById("nextScreenBtn").addEventListener("click", () => selectScreen(activeScreen + 1));
+
+      // Jump from service modules to specific screenshot tab
+      document.querySelectorAll("[data-jump-screen]").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectScreen(Number(el.dataset.jumpScreen));
+        });
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      function openLightbox() {
+        const item = screenData[activeScreen];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.title;
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      stageImage.addEventListener("click", openLightbox);
+      document.getElementById("stageZoomBtn").addEventListener("click", openLightbox);
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+      });
+
+      // 6. Consultation Form (Static mailto helper)
+      const form = document.getElementById("inquiryForm");
+      const formNotice = document.getElementById("formNotice");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const company = document.getElementById("company").value.trim();
+        const manager = document.getElementById("manager").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        const subject = encodeURIComponent("[도입 상담 신청] " + company + " - " + manager);
+        const body = encodeURIComponent(
+          "업체명: " + company + "\n" +
+          "담당자명: " + manager + "\n" +
+          "연락처: " + phone + "\n" +
+          "이메일: " + (email || "미입력") + "\n\n" +
+          "문의 내용:\n" + message
+        );
+        const mailtoHref = "mailto:lasersoft@naver.com?subject=" + subject + "&body=" + body;
+
+        formNotice.innerHTML =
+          "<strong>상담 신청 내용이 준비되었습니다.</strong><br>" +
+          "아래 버튼을 눌러 메일 앱으로 전송하시거나, 전화(" +
+          '<a href="tel:01053876038" style="white-space:nowrap;">010-5387-6038</a> / ' +
+          '<a href="tel:01093426038" style="white-space:nowrap;">010-9342-6038</a>)로 바로 연락해 주세요.<br>' +
+          '<a href="' + mailtoHref + '">이메일(lasersoft@naver.com)로 신청 내용 보내기 →</a>';
+        formNotice.classList.add("is-visible");
+      });
+    })();
+  </script>
+</body>
+</html>
